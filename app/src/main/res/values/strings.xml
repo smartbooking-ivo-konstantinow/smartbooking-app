@@ -31,4 +31,16 @@
     <string name="reservas_error">No se pudieron cargar las reservas.</string>
     <string name="reservas_reintentar">Reintentar</string>
     <string name="reserva_horario">%1$s a %2$s</string>
+
+    <!-- Detalle -->
+    <string name="detalle_fecha">Fecha: %1$s</string>
+    <string name="detalle_horario">Horario: %1$s a %2$s</string>
+    <string name="detalle_motivo">Motivo: %1$s</string>
+    <string name="detalle_sin_motivo">Sin motivo</string>
+    <string name="detalle_editar">Editar</string>
+    <string name="detalle_cancelar">Cancelar reserva</string>
+    <string name="detalle_confirmar_titulo">Cancelar reserva</string>
+    <string name="detalle_confirmar_mensaje">¿Seguro que querés cancelar esta reserva? Esta acción no se puede deshacer.</string>
+    <string name="detalle_confirmar_si">Sí, cancelar</string>
+    <string name="detalle_confirmar_no">No</string>
 </resources>
