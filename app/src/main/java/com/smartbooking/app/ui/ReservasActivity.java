@@ -48,7 +48,9 @@ public class ReservasActivity extends AppCompatActivity {
         Button btnReintentar = findViewById(R.id.btnReintentar);
 
         adapter = new ReservasAdapter(reserva -> {
-            // Aquí se abrirá el detalle de la reserva.
+            Intent intent = new Intent(this, ReservaDetalleActivity.class);
+            intent.putExtra("reserva", reserva);
+            startActivity(intent);
         });
 
         rvReservas.setLayoutManager(new LinearLayoutManager(this));
@@ -58,8 +60,12 @@ public class ReservasActivity extends AppCompatActivity {
         tokenManager = new TokenManager(this);
 
         btnReintentar.setOnClickListener(v -> cargarReservas());
+    }
+        @Override
+        protected void onResume() {
+            super.onResume();
+            cargarReservas();
 
-        cargarReservas();
     }
 
     private void cargarReservas() {

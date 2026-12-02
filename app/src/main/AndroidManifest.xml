@@ -38,6 +38,10 @@
             android:name=".ui.ReservasActivity"
             android:exported="false"
             android:parentActivityName=".ui.HomeActivity" />
+        <activity
+            android:name=".ui.ReservaDetalleActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.ReservasActivity" />
     </application>
 
 </manifest>
