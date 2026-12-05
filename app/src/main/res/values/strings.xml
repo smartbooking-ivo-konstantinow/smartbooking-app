@@ -37,7 +37,6 @@
     <string name="detalle_horario">Horario: %1$s a %2$s</string>
     <string name="detalle_motivo">Motivo: %1$s</string>
     <string name="detalle_sin_motivo">Sin motivo</string>
-    <string name="detalle_editar">Editar</string>
     <string name="detalle_cancelar">Cancelar reserva</string>
     <string name="detalle_confirmar_titulo">Cancelar reserva</string>
     <string name="detalle_confirmar_mensaje">¿Seguro que querés cancelar esta reserva? Esta acción no se puede deshacer.</string>
@@ -52,4 +51,6 @@
     <string name="form_motivo">Motivo (opcional)</string>
     <string name="form_guardar">Guardar reserva</string>
     <string name="reservas_nueva">Nueva reserva</string>
+    <string name="form_titulo_editar">Editar reserva</string>
+    <string name="detalle_editar">Editar</string>
 </resources>

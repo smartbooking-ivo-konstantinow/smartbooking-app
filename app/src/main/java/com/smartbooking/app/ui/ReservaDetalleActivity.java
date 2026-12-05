@@ -56,6 +56,14 @@ public class ReservaDetalleActivity extends AppCompatActivity {
         tokenManager = new TokenManager(this);
 
         btnCancelar.setOnClickListener(v -> confirmarCancelacion());
+
+        Button btnEditar = findViewById(R.id.btnEditar);
+        btnEditar.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ReservaFormActivity.class);
+            intent.putExtra("reserva", reserva);
+            startActivity(intent);
+            finish();
+        });
     }
 
     private void confirmarCancelacion() {

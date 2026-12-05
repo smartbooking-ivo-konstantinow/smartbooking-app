@@ -47,12 +47,14 @@ public class ReservaFormActivity extends AppCompatActivity {
     private ApiService api;
     private TokenManager tokenManager;
 
+    private Reserva reservaEditada;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reserva_form);
-        setTitle(R.string.form_titulo_nueva);
 
+        // 1. Conectar las vistas
         tilFecha = findViewById(R.id.tilFecha);
         tilHoraInicio = findViewById(R.id.tilHoraInicio);
         tilHoraFin = findViewById(R.id.tilHoraFin);
@@ -64,6 +66,19 @@ public class ReservaFormActivity extends AppCompatActivity {
         btnGuardar = findViewById(R.id.btnGuardar);
         progress = findViewById(R.id.progress);
 
+        // 2. Recién ahora, usarlas: modo alta o edición
+        reservaEditada = (Reserva) getIntent().getSerializableExtra("reserva");
+        if (reservaEditada != null) {
+            setTitle(R.string.form_titulo_editar);
+            etFecha.setText(reservaEditada.getFecha());
+            etHoraInicio.setText(reservaEditada.getHoraInicio().substring(0, 5));
+            etHoraFin.setText(reservaEditada.getHoraFin().substring(0, 5));
+            etMotivo.setText(reservaEditada.getMotivo());
+        } else {
+            setTitle(R.string.form_titulo_nueva);
+        }
+
+        // 3. Dependencias y listeners
         api = ApiClient.getClient(this).create(ApiService.class);
         tokenManager = new TokenManager(this);
 
@@ -129,32 +144,40 @@ public class ReservaFormActivity extends AppCompatActivity {
         }
 
         // Bloque 5: envío al servidor
+        // Bloque 5: envío al servidor (alta o edición)
         setCargando(true);
-        api.crearReserva(new ReservaRequest(fecha, horaInicio, horaFin, motivo))
-                .enqueue(new Callback<Reserva>() {
-                    @Override
-                    public void onResponse(Call<Reserva> call, Response<Reserva> response) {
-                        setCargando(false);
-                        if (response.isSuccessful()) {
-                            Toast.makeText(ReservaFormActivity.this,
-                                    "Reserva creada", Toast.LENGTH_SHORT).show();
-                            finish();
-                        } else if (response.code() == 400) {
-                            mostrarErroresDelServidor(response);
-                        } else if (response.code() == 401) {
-                            tokenManager.borrarTokens();
-                            irALogin();
-                        } else {
-                            mostrarError("Error del servidor. Intentá más tarde.");
-                        }
-                    }
+        ReservaRequest request = new ReservaRequest(fecha, horaInicio, horaFin, motivo);
+        Call<Reserva> llamada = (reservaEditada == null)
+                ? api.crearReserva(request)
+                : api.actualizarReserva(reservaEditada.getId(), request);
 
-                    @Override
-                    public void onFailure(Call<Reserva> call, Throwable t) {
-                        setCargando(false);
-                        mostrarError("No se pudo conectar con el servidor");
-                    }
-                });
+        llamada.enqueue(new Callback<Reserva>() {
+            @Override
+            public void onResponse(Call<Reserva> call, Response<Reserva> response) {
+                setCargando(false);
+                if (response.isSuccessful()) {
+                    String mensaje = (reservaEditada == null)
+                            ? "Reserva creada" : "Reserva actualizada";
+                    Toast.makeText(ReservaFormActivity.this, mensaje, Toast.LENGTH_SHORT).show();
+                    finish();
+                } else if (response.code() == 400) {
+                    mostrarErroresDelServidor(response);
+                } else if (response.code() == 401) {
+                    tokenManager.borrarTokens();
+                    irALogin();
+                } else if (response.code() == 404) {
+                    mostrarError("Esta reserva no existe o no te pertenece.");
+                } else {
+                    mostrarError("Error del servidor. Intentá más tarde.");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Reserva> call, Throwable t) {
+                setCargando(false);
+                mostrarError("No se pudo conectar con el servidor");
+            }
+        });
     }
     private void mostrarErroresDelServidor(Response<?> response) {
         try {
