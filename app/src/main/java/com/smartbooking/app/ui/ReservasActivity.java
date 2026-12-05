@@ -1,5 +1,6 @@
 
 package com.smartbooking.app.ui;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -46,6 +47,10 @@ public class ReservasActivity extends AppCompatActivity {
         layoutError = findViewById(R.id.layoutError);
 
         Button btnReintentar = findViewById(R.id.btnReintentar);
+
+        FloatingActionButton fab = findViewById(R.id.fabNuevaReserva);
+        fab.setOnClickListener(v ->
+                startActivity(new Intent(this, ReservaFormActivity.class)));
 
         adapter = new ReservasAdapter(reserva -> {
             Intent intent = new Intent(this, ReservaDetalleActivity.class);

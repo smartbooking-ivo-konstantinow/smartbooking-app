@@ -43,4 +43,13 @@
     <string name="detalle_confirmar_mensaje">¿Seguro que querés cancelar esta reserva? Esta acción no se puede deshacer.</string>
     <string name="detalle_confirmar_si">Sí, cancelar</string>
     <string name="detalle_confirmar_no">No</string>
+
+    <!-- Formulario de reserva -->
+    <string name="form_titulo_nueva">Nueva reserva</string>
+    <string name="form_fecha">Fecha</string>
+    <string name="form_hora_inicio">Hora de inicio</string>
+    <string name="form_hora_fin">Hora de fin</string>
+    <string name="form_motivo">Motivo (opcional)</string>
+    <string name="form_guardar">Guardar reserva</string>
+    <string name="reservas_nueva">Nueva reserva</string>
 </resources>

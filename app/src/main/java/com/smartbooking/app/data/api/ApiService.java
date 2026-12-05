@@ -6,6 +6,7 @@ import com.smartbooking.app.data.model.LogoutRequest;
 import com.smartbooking.app.data.model.PerfilResponse;
 import com.smartbooking.app.data.model.RegistroRequest;
 import com.smartbooking.app.data.model.Reserva;
+import com.smartbooking.app.data.model.ReservaRequest;
 
 
 
@@ -36,4 +37,7 @@ public interface ApiService {
 
     @DELETE("reservas/{id}/")
     Call<Void> eliminarReserva(@Path("id") int id);
+
+    @POST("reservas/")
+    Call<Reserva> crearReserva(@Body ReservaRequest request);
 }
