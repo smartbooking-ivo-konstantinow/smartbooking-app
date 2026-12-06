@@ -47,6 +47,11 @@
             android:name=".ui.ReservaFormActivity"
             android:exported="false"
             android:parentActivityName=".ui.ReservasActivity" />
+
+        <activity
+            android:name=".ui.PerfilActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.HomeActivity" />
     </application>
 
 </manifest>

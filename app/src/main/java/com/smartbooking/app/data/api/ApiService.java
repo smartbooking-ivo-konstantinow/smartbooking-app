@@ -7,6 +7,7 @@ import com.smartbooking.app.data.model.PerfilResponse;
 import com.smartbooking.app.data.model.RegistroRequest;
 import com.smartbooking.app.data.model.Reserva;
 import com.smartbooking.app.data.model.ReservaRequest;
+import com.smartbooking.app.data.model.PerfilRequest;
 
 
 
@@ -26,6 +27,9 @@ public interface ApiService {
     Call<LoginResponse> login(@Body LoginRequest request);
     @GET("perfil/")
     Call<PerfilResponse> getPerfil();
+
+    @PUT("perfil/")
+    Call<PerfilResponse> actualizarPerfil(@Body PerfilRequest request);
 
     @POST("auth/logout/")
     Call<Void> logout(@Body LogoutRequest request);

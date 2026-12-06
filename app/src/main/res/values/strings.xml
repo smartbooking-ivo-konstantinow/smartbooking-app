@@ -53,4 +53,12 @@
     <string name="reservas_nueva">Nueva reserva</string>
     <string name="form_titulo_editar">Editar reserva</string>
     <string name="detalle_editar">Editar</string>
+
+    <!-- Perfil -->
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="perfil_email">Email</string>
+    <string name="perfil_rol">Rol</string>
+    <string name="perfil_nombre">Nombre</string>
+    <string name="perfil_apellido">Apellido</string>
+    <string name="perfil_guardar">Guardar cambios</string>
 </resources>
