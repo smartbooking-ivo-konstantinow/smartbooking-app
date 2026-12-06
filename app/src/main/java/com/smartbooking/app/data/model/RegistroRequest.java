@@ -19,3 +19,4 @@ public class RegistroRequest {
         this.lastName = lastName;
     }
 }
+

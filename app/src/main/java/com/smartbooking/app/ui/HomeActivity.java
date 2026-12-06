@@ -53,13 +53,21 @@ public class HomeActivity extends AppCompatActivity {
 
         View.OnClickListener proximamente = v ->
                 Toast.makeText(this, "Disponible en el próximo sprint", Toast.LENGTH_SHORT).show();
+
         btnReservas.setOnClickListener(v ->
                 startActivity(new Intent(this, ReservasActivity.class)));
-        btnUsuarios.setOnClickListener(proximamente);
-        btnPerfil.setOnClickListener(proximamente);
-        btnSala.setOnClickListener(proximamente);
-        btnContacto.setOnClickListener(proximamente);
 
+        btnUsuarios.setOnClickListener(proximamente);
+
+        btnPerfil.setOnClickListener(v ->
+                startActivity(new Intent(this, PerfilActivity.class)));
+
+        btnSala.setOnClickListener(proximamente);
+
+        btnContacto.setOnClickListener(proximamente);
+    }
+    protected void onResume() {
+        super.onResume();
         cargarPerfil();
     }
 
