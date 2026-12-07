@@ -72,4 +72,16 @@
     <string name="usuario_desactivar">Desactivar</string>
     <string name="usuario_activar_a">Activar a %1$s</string>
     <string name="usuario_desactivar_a">Desactivar a %1$s</string>
+
+    <!-- Sala -->
+    <string name="sala_titulo">La sala</string>
+    <string name="sala_imagen_desc">Sala de reuniones con mesa central, sillas y pantalla</string>
+    <string name="sala_nombre">Sala principal</string>
+    <string name="sala_descripcion">Espacio de coworking equipado para reuniones de trabajo, capacitaciones y videollamadas.</string>
+    <string name="sala_capacidad_titulo">Capacidad</string>
+    <string name="sala_capacidad">Hasta 4 personas</string>
+    <string name="sala_equipamiento_titulo">Equipamiento</string>
+    <string name="sala_equipamiento">• Pantalla de 55\"\n• Wi-Fi de alta velocidad\n • Aire acondicionado</string>
+    <string name="sala_horario_titulo">Horario</string>
+    <string name="sala_horario">Lunes a viernes, de 8 a 20 h</string>
 </resources>
