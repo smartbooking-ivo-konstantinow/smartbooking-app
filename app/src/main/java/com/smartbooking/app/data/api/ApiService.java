@@ -8,7 +8,8 @@ import com.smartbooking.app.data.model.RegistroRequest;
 import com.smartbooking.app.data.model.Reserva;
 import com.smartbooking.app.data.model.ReservaRequest;
 import com.smartbooking.app.data.model.PerfilRequest;
-
+import com.smartbooking.app.data.model.UsuarioEstadoRequest;
+import com.smartbooking.app.data.model.Usuario;
 
 
 import java.util.List;
@@ -20,6 +21,7 @@ import retrofit2.http.GET;
 import retrofit2.http.Path;
 import retrofit2.http.DELETE;
 import retrofit2.http.PUT;
+import retrofit2.http.PATCH;
 
 public interface ApiService {
 
@@ -48,4 +50,10 @@ public interface ApiService {
 
     @PUT("reservas/{id}/")
     Call<Reserva> actualizarReserva(@Path("id") int id, @Body ReservaRequest request);
+
+    @GET("usuarios/")
+    Call<List<Usuario>> getUsuarios();
+
+    @PATCH("usuarios/{id}/")
+    Call<Usuario> cambiarEstadoUsuario(@Path("id") int id, @Body UsuarioEstadoRequest request);
 }

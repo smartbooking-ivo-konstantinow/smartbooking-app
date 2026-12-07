@@ -57,7 +57,8 @@ public class HomeActivity extends AppCompatActivity {
         btnReservas.setOnClickListener(v ->
                 startActivity(new Intent(this, ReservasActivity.class)));
 
-        btnUsuarios.setOnClickListener(proximamente);
+        btnUsuarios.setOnClickListener(v ->
+                startActivity(new Intent(this, UsuariosActivity.class)));
 
         btnPerfil.setOnClickListener(v ->
                 startActivity(new Intent(this, PerfilActivity.class)));

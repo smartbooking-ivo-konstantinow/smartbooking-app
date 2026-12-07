@@ -2,4 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="tarjeta_fondo">#424242</color>
+    <color name="tarjeta_texto">#FFFFFF</color>
+    <color name="tarjeta_texto_secundario">#E0E0E0</color>
 </resources>
