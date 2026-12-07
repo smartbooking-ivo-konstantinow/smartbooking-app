@@ -61,4 +61,15 @@
     <string name="perfil_nombre">Nombre</string>
     <string name="perfil_apellido">Apellido</string>
     <string name="perfil_guardar">Guardar cambios</string>
+
+    <!-- Usuarios -->
+    <string name="usuarios_titulo">Gestión de usuarios</string>
+    <string name="usuarios_vacia">No hay usuarios registrados.</string>
+    <string name="usuarios_error">No se pudieron cargar los usuarios.</string>
+    <string name="usuario_activo">Activo</string>
+    <string name="usuario_inactivo">Inactivo</string>
+    <string name="usuario_activar">Activar</string>
+    <string name="usuario_desactivar">Desactivar</string>
+    <string name="usuario_activar_a">Activar a %1$s</string>
+    <string name="usuario_desactivar_a">Desactivar a %1$s</string>
 </resources>

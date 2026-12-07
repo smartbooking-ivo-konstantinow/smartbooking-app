@@ -52,6 +52,11 @@
             android:name=".ui.PerfilActivity"
             android:exported="false"
             android:parentActivityName=".ui.HomeActivity" />
+
+        <activity
+            android:name=".ui.UsuariosActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.HomeActivity" />
     </application>
 
 </manifest>
