@@ -63,7 +63,8 @@ public class HomeActivity extends AppCompatActivity {
         btnPerfil.setOnClickListener(v ->
                 startActivity(new Intent(this, PerfilActivity.class)));
 
-        btnSala.setOnClickListener(proximamente);
+        btnSala.setOnClickListener(v ->
+                startActivity(new Intent(this, SalaActivity.class)));
 
         btnContacto.setOnClickListener(proximamente);
     }
