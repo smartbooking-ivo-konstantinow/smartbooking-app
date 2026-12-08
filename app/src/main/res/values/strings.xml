@@ -84,4 +84,16 @@
     <string name="sala_equipamiento">• Pantalla de 55\"\n• Wi-Fi de alta velocidad\n • Aire acondicionado</string>
     <string name="sala_horario_titulo">Horario</string>
     <string name="sala_horario">Lunes a viernes, de 8 a 20 h</string>
+
+    <!-- Contacto (datos de demostración) -->
+    <string name="contacto_titulo">Contacto</string>
+    <string name="contacto_intro">¿Tenés alguna consulta? Comunicate con SmartBooking Solutions.</string>
+    <string name="contacto_telefono">Llamar al +54 351 555-0100</string>
+    <string name="contacto_telefono_numero">+543515550100</string>
+    <string name="contacto_email">Escribir a contacto@smartbooking.com</string>
+    <string name="contacto_email_direccion">contacto@smartbooking.com</string>
+    <string name="contacto_email_asunto">Consulta desde la app SmartBooking</string>
+    <string name="contacto_ubicacion">Ver ubicación: Av. Colón 1234, Córdoba</string>
+    <string name="contacto_direccion">Av. Colón 1234, Córdoba, Argentina</string>
+    <string name="contacto_sin_app">No hay una aplicación instalada para esta acción.</string>
 </resources>
