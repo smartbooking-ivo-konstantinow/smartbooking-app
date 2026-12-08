@@ -66,7 +66,8 @@ public class HomeActivity extends AppCompatActivity {
         btnSala.setOnClickListener(v ->
                 startActivity(new Intent(this, SalaActivity.class)));
 
-        btnContacto.setOnClickListener(proximamente);
+        btnContacto.setOnClickListener(v ->
+                startActivity(new Intent(this, ContactoActivity.class)));
     }
     protected void onResume() {
         super.onResume();
