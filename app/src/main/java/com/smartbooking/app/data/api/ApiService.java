@@ -4,6 +4,7 @@ import com.smartbooking.app.data.model.LoginRequest;
 import com.smartbooking.app.data.model.LoginResponse;
 import com.smartbooking.app.data.model.LogoutRequest;
 import com.smartbooking.app.data.model.PerfilResponse;
+import com.smartbooking.app.data.model.RefreshRequest;
 import com.smartbooking.app.data.model.RegistroRequest;
 import com.smartbooking.app.data.model.Reserva;
 import com.smartbooking.app.data.model.ReservaRequest;
@@ -56,4 +57,7 @@ public interface ApiService {
 
     @PATCH("usuarios/{id}/")
     Call<Usuario> cambiarEstadoUsuario(@Path("id") int id, @Body UsuarioEstadoRequest request);
+
+    @POST("auth/refresh/")
+    Call<LoginResponse> refresh(@Body RefreshRequest request);
 }

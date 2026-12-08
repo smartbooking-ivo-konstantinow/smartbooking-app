@@ -12,13 +12,15 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class ApiClient {
 
     private static Retrofit retrofit;
+    private static ApiService servicioSinAuth;
 
-    public static Retrofit getClient(Context context) {
+    public static synchronized Retrofit getClient(Context context) {
         if (retrofit == null) {
             TokenManager tokenManager = new TokenManager(context.getApplicationContext());
 
             OkHttpClient client = new OkHttpClient.Builder()
                     .addInterceptor(new AuthInterceptor(tokenManager))
+                    .authenticator(new TokenAuthenticator(tokenManager))
                     .build();
 
             retrofit = new Retrofit.Builder()
@@ -28,5 +30,15 @@ public class ApiClient {
                     .build();
         }
         return retrofit;
+    }
+    static synchronized ApiService getServicioSinAuth() {
+        if (servicioSinAuth == null) {
+            servicioSinAuth = new Retrofit.Builder()
+                    .baseUrl(BuildConfig.BASE_URL)
+                    .addConverterFactory(GsonConverterFactory.create())
+                    .build()
+                    .create(ApiService.class);
+        }
+        return servicioSinAuth;
     }
 }
