@@ -40,6 +40,8 @@ public class PerfilActivity extends AppCompatActivity {
     private ApiService api;
     private TokenManager tokenManager;
 
+    private Button btnCerrarSesion;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,12 +56,17 @@ public class PerfilActivity extends AppCompatActivity {
         etNombre = findViewById(R.id.etNombre);
         etApellido = findViewById(R.id.etApellido);
         btnGuardar = findViewById(R.id.btnGuardar);
+        btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
         progress = findViewById(R.id.progress);
 
         api = ApiClient.getClient(this).create(ApiService.class);
         tokenManager = new TokenManager(this);
 
         btnGuardar.setOnClickListener(v -> guardar());
+        btnCerrarSesion.setOnClickListener(v -> {
+            btnCerrarSesion.setEnabled(false);
+            Sesion.cerrar(this, api, tokenManager);
+        });
 
         cargarPerfil();
     }
