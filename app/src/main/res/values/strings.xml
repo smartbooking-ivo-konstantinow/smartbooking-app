@@ -61,6 +61,7 @@
     <string name="perfil_nombre">Nombre</string>
     <string name="perfil_apellido">Apellido</string>
     <string name="perfil_guardar">Guardar cambios</string>
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
 
     <!-- Usuarios -->
     <string name="usuarios_titulo">Gestión de usuarios</string>

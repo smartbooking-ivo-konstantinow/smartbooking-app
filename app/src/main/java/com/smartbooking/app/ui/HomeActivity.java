@@ -13,7 +13,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.smartbooking.app.R;
 import com.smartbooking.app.data.api.ApiClient;
 import com.smartbooking.app.data.api.ApiService;
-import com.smartbooking.app.data.model.LogoutRequest;
 import com.smartbooking.app.data.model.PerfilResponse;
 import com.smartbooking.app.data.repository.TokenManager;
 
@@ -49,26 +48,20 @@ public class HomeActivity extends AppCompatActivity {
         tokenManager = new TokenManager(this);
         api = ApiClient.getClient(this).create(ApiService.class);
 
-        btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
-
-        View.OnClickListener proximamente = v ->
-                Toast.makeText(this, "Disponible en el próximo sprint", Toast.LENGTH_SHORT).show();
-
         btnReservas.setOnClickListener(v ->
                 startActivity(new Intent(this, ReservasActivity.class)));
-
         btnUsuarios.setOnClickListener(v ->
                 startActivity(new Intent(this, UsuariosActivity.class)));
-
         btnPerfil.setOnClickListener(v ->
                 startActivity(new Intent(this, PerfilActivity.class)));
-
         btnSala.setOnClickListener(v ->
                 startActivity(new Intent(this, SalaActivity.class)));
-
         btnContacto.setOnClickListener(v ->
                 startActivity(new Intent(this, ContactoActivity.class)));
+        btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
     }
+
+    @Override
     protected void onResume() {
         super.onResume();
         cargarPerfil();
@@ -114,34 +107,10 @@ public class HomeActivity extends AppCompatActivity {
 
     private void cerrarSesion() {
         btnCerrarSesion.setEnabled(false);
-
-        String refresh = tokenManager.getRefresh();
-        if (refresh == null) {
-            finalizarSesionLocal();
-            return;
-        }
-
-        api.logout(new LogoutRequest(refresh)).enqueue(new Callback<Void>() {
-            @Override
-            public void onResponse(Call<Void> call, Response<Void> response) {
-                finalizarSesionLocal();
-            }
-
-            @Override
-            public void onFailure(Call<Void> call, Throwable t) {
-                finalizarSesionLocal();
-            }
-        });
+        Sesion.cerrar(this, api, tokenManager);
     }
 
     private void finalizarSesionLocal() {
-        tokenManager.borrarTokens();
-        irALogin();
-    }
-
-    private void irALogin() {
-        Intent intent = new Intent(this, LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
+        Sesion.finalizarLocal(this, tokenManager);
     }
 }
