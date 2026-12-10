@@ -14,23 +14,19 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.google.gson.Gson;
-import com.google.gson.reflect.TypeToken;
 import com.smartbooking.app.R;
 import com.smartbooking.app.data.api.ApiClient;
 import com.smartbooking.app.data.api.ApiService;
 import com.smartbooking.app.data.model.Reserva;
 import com.smartbooking.app.data.model.ReservaRequest;
 import com.smartbooking.app.data.repository.TokenManager;
+import com.smartbooking.app.utils.ErroresApi;
 import com.smartbooking.app.utils.ReservaValidator;
 
-import java.lang.reflect.Type;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -46,7 +42,6 @@ public class ReservaFormActivity extends AppCompatActivity {
 
     private ApiService api;
     private TokenManager tokenManager;
-
     private Reserva reservaEditada;
 
     @Override
@@ -66,7 +61,7 @@ public class ReservaFormActivity extends AppCompatActivity {
         btnGuardar = findViewById(R.id.btnGuardar);
         progress = findViewById(R.id.progress);
 
-        // 2. Recién ahora, usarlas: modo alta o edición
+        // 2. Modo alta o edición
         reservaEditada = (Reserva) getIntent().getSerializableExtra("reserva");
         if (reservaEditada != null) {
             setTitle(R.string.form_titulo_editar);
@@ -143,7 +138,6 @@ public class ReservaFormActivity extends AppCompatActivity {
             return;
         }
 
-        // Bloque 5: envío al servidor
         // Bloque 5: envío al servidor (alta o edición)
         setCargando(true);
         ReservaRequest request = new ReservaRequest(fecha, horaInicio, horaFin, motivo);
@@ -179,15 +173,9 @@ public class ReservaFormActivity extends AppCompatActivity {
             }
         });
     }
+
     private void mostrarErroresDelServidor(Response<?> response) {
-        try {
-            Type tipo = new TypeToken<Map<String, List<String>>>() {}.getType();
-            Map<String, List<String>> errores =
-                    new Gson().fromJson(response.errorBody().string(), tipo);
-            mostrarError(errores.values().iterator().next().get(0));
-        } catch (Exception e) {
-            mostrarError("Los datos de la reserva no son válidos.");
-        }
+        mostrarError(ErroresApi.primerMensaje(response, "Los datos de la reserva no son válidos."));
     }
 
     private void mostrarError(String mensaje) {
