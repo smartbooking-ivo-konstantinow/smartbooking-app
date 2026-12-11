@@ -22,11 +22,18 @@ public class UsuariosAdapter extends RecyclerView.Adapter<UsuariosAdapter.ViewHo
         void onCambiarEstado(Usuario usuario);
     }
 
-    private final List<Usuario> usuarios = new ArrayList<>();
-    private final OnCambiarEstadoListener listener;
+    public interface OnCambiarRolListener {
+        void onCambiarRol(Usuario usuario);
+    }
 
-    public UsuariosAdapter(OnCambiarEstadoListener listener) {
-        this.listener = listener;
+    private final List<Usuario> usuarios = new ArrayList<>();
+    private final OnCambiarEstadoListener listenerEstado;
+    private final OnCambiarRolListener listenerRol;
+
+    public UsuariosAdapter(OnCambiarEstadoListener listenerEstado,
+                           OnCambiarRolListener listenerRol) {
+        this.listenerEstado = listenerEstado;
+        this.listenerRol = listenerRol;
     }
 
     public void setUsuarios(List<Usuario> nuevos) {
@@ -56,12 +63,21 @@ public class UsuariosAdapter extends RecyclerView.Adapter<UsuariosAdapter.ViewHo
                 usuario.isActive() ? R.string.usuario_activo : R.string.usuario_inactivo);
         holder.tvDetalle.setText(rol + " · " + estado);
 
+        // Activar / desactivar
         holder.btnEstado.setText(
                 usuario.isActive() ? R.string.usuario_desactivar : R.string.usuario_activar);
         holder.btnEstado.setContentDescription(contexto.getString(
                 usuario.isActive() ? R.string.usuario_desactivar_a : R.string.usuario_activar_a,
                 usuario.getEmail()));
-        holder.btnEstado.setOnClickListener(v -> listener.onCambiarEstado(usuario));
+        holder.btnEstado.setOnClickListener(v -> listenerEstado.onCambiarEstado(usuario));
+
+        // Cambiar rol
+        holder.btnRol.setText(
+                usuario.esAdmin() ? R.string.usuario_hacer_usuario : R.string.usuario_hacer_admin);
+        holder.btnRol.setContentDescription(contexto.getString(
+                usuario.esAdmin() ? R.string.usuario_hacer_usuario_a : R.string.usuario_hacer_admin_a,
+                usuario.getEmail()));
+        holder.btnRol.setOnClickListener(v -> listenerRol.onCambiarRol(usuario));
     }
 
     @Override
@@ -71,7 +87,7 @@ public class UsuariosAdapter extends RecyclerView.Adapter<UsuariosAdapter.ViewHo
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         final TextView tvNombre, tvEmail, tvDetalle;
-        final Button btnEstado;
+        final Button btnEstado, btnRol;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -79,6 +95,7 @@ public class UsuariosAdapter extends RecyclerView.Adapter<UsuariosAdapter.ViewHo
             tvEmail = itemView.findViewById(R.id.tvEmail);
             tvDetalle = itemView.findViewById(R.id.tvDetalle);
             btnEstado = itemView.findViewById(R.id.btnEstado);
+            btnRol = itemView.findViewById(R.id.btnRol);
         }
     }
 }
