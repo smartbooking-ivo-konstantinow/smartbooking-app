@@ -73,6 +73,10 @@
     <string name="usuario_desactivar">Desactivar</string>
     <string name="usuario_activar_a">Activar a %1$s</string>
     <string name="usuario_desactivar_a">Desactivar a %1$s</string>
+    <string name="usuario_hacer_admin">Hacer admin</string>
+    <string name="usuario_hacer_usuario">Hacer usuario</string>
+    <string name="usuario_hacer_admin_a">Convertir en administrador a %1$s</string>
+    <string name="usuario_hacer_usuario_a">Convertir en usuario a %1$s</string>
 
     <!-- Sala -->
     <string name="sala_titulo">La sala</string>
@@ -97,4 +101,5 @@
     <string name="contacto_ubicacion">Ver ubicación: Av. Colón 1234, Córdoba</string>
     <string name="contacto_direccion">Av. Colón 1234, Córdoba, Argentina</string>
     <string name="contacto_sin_app">No hay una aplicación instalada para esta acción.</string>
+
 </resources>

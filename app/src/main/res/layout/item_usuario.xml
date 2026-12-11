@@ -36,10 +36,24 @@
             android:textColor="@color/tarjeta_texto_secundario" />
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnEstado"
+    <!-- Acciones del administrador: estado y rol, apiladas -->
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
-        android:minHeight="48dp" />
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/btnEstado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <Button
+            android:id="@+id/btnRol"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minHeight="48dp" />
+    </LinearLayout>
 </LinearLayout>
