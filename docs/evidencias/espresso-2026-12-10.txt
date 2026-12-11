@@ -1,0 +1,14 @@
+﻿Ejecución de pruebas instrumentadas (Espresso)
+Fecha: 10/12/2026
+Dispositivo: Samsung SM-A125M (Android 12)
+Comando: adb shell am instrument -w com.smartbooking.app.test/androidx.test.runner.AndroidJUnitRunner
+Nota: connectedDebugAndroidTest falla con un NullPointerException interno del runner de Gradle (UTP) en este dispositivo; se ejecuta con am instrument.
+
+com.smartbooking.app.AccesibilidadTest:..
+com.smartbooking.app.ContactoActivityTest:..
+com.smartbooking.app.LoginActivityTest:.
+com.smartbooking.app.ReservaFormActivityTest:..
+
+Time: 149.037
+
+OK (7 tests)
