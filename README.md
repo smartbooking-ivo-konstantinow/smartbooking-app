@@ -125,7 +125,7 @@ Creadas en el backend con `python manage.py crear_datos_demo`. **Son de demostra
 
 ### Sprint 3 – Perfil, administración y sesión
 - **Mi perfil:** ver y editar nombre y apellido; cerrar sesión
-- **Usuarios** (solo Administrador): listado y activar/desactivar con confirmación
+- **Usuarios** (solo Administrador): listado, activar/desactivar y cambio de rol, ambos con confirmación
 - **Sala:** imagen de la sala de coworking
 - **Contacto:** llamar, enviar un email o abrir la ubicación en el mapa (Intents implícitos)
 - **Renovación automática del token:** ante un 401, la app renueva el access con el refresh y reintenta la solicitud sin que el usuario lo note
@@ -162,7 +162,7 @@ docs/                    Checklist E2E y evidencias de ejecución
 | PUT | `/api/reservas/{id}/` | Edición de reserva |
 | DELETE | `/api/reservas/{id}/` | Cancelación de reserva |
 | GET | `/api/usuarios/` | Listado de usuarios (solo Administrador) |
-| PATCH | `/api/usuarios/{id}/` | Activar/desactivar (solo Administrador) |
+| PATCH | `/api/usuarios/{id}/` | Activar/desactivar o cambiar el rol (solo Administrador) |
 
 ## Tests
 
