@@ -21,6 +21,8 @@ import com.smartbooking.app.data.api.ApiService;
 import com.smartbooking.app.data.model.Usuario;
 import com.smartbooking.app.data.model.UsuarioEstadoRequest;
 import com.smartbooking.app.data.repository.TokenManager;
+import com.smartbooking.app.data.model.UsuarioRolRequest;
+import com.smartbooking.app.utils.ErroresApi;
 
 import java.lang.reflect.Type;
 import java.util.List;
@@ -53,7 +55,7 @@ public class UsuariosActivity extends AppCompatActivity {
         layoutError = findViewById(R.id.layoutError);
         Button btnReintentar = findViewById(R.id.btnReintentar);
 
-        adapter = new UsuariosAdapter(this::confirmarCambio);
+        adapter = new UsuariosAdapter(this::confirmarCambio, this::confirmarCambioRol);
         rvUsuarios.setLayoutManager(new LinearLayoutManager(this));
         rvUsuarios.setAdapter(adapter);
 
@@ -149,6 +151,58 @@ public class UsuariosActivity extends AppCompatActivity {
                 });
     }
 
+    private void confirmarCambioRol(Usuario usuario) {
+        boolean esAdmin = usuario.esAdmin();
+        String nuevoRol = esAdmin ? "USUARIO" : "ADMIN";
+        String mensaje = esAdmin
+                ? "¿Querés quitarle el rol de administrador a " + usuario.getEmail()
+                + "? Ya no podrá gestionar usuarios ni ver las reservas de otros."
+                : "¿Querés convertir en administrador a " + usuario.getEmail()
+                + "? Podrá gestionar usuarios y todas las reservas.";
+
+        new AlertDialog.Builder(this)
+                .setTitle("Cambiar rol")
+                .setMessage(mensaje)
+                .setPositiveButton("Confirmar", (dialogo, boton) -> cambiarRol(usuario, nuevoRol))
+                .setNegativeButton("Cancelar", null)
+                .show();
+    }
+
+    private void cambiarRol(Usuario usuario, String nuevoRol) {
+        mostrarSolo(progress);
+        api.cambiarRolUsuario(usuario.getId(), new UsuarioRolRequest(nuevoRol))
+                .enqueue(new Callback<Usuario>() {
+                    @Override
+                    public void onResponse(Call<Usuario> call, Response<Usuario> response) {
+                        if (response.isSuccessful()) {
+                            Toast.makeText(UsuariosActivity.this,
+                                    "ADMIN".equals(nuevoRol)
+                                            ? "Ahora es administrador"
+                                            : "Ahora es usuario",
+                                    Toast.LENGTH_SHORT).show();
+                        } else if (response.code() == 401) {
+                            finalizarSesion();
+                            return;
+                        } else if (response.code() == 403) {
+                            sinPermiso();
+                            return;
+                        } else {
+                            // 400: por ejemplo, el admin intenta quitarse su propio rol
+                            Toast.makeText(UsuariosActivity.this,
+                                    ErroresApi.primerMensaje(response, "No se pudo cambiar el rol."),
+                                    Toast.LENGTH_LONG).show();
+                        }
+                        cargarUsuarios();
+                    }
+
+                    @Override
+                    public void onFailure(Call<Usuario> call, Throwable t) {
+                        Toast.makeText(UsuariosActivity.this,
+                                "No se pudo conectar con el servidor", Toast.LENGTH_LONG).show();
+                        cargarUsuarios();
+                    }
+                });
+    }
     private String mensajeDelServidor(Response<?> response) {
         try {
             Type tipo = new TypeToken<Map<String, List<String>>>() {}.getType();

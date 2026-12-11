@@ -11,6 +11,7 @@ import com.smartbooking.app.data.model.ReservaRequest;
 import com.smartbooking.app.data.model.PerfilRequest;
 import com.smartbooking.app.data.model.UsuarioEstadoRequest;
 import com.smartbooking.app.data.model.Usuario;
+import com.smartbooking.app.data.model.UsuarioRolRequest;
 
 
 import java.util.List;
@@ -57,6 +58,9 @@ public interface ApiService {
 
     @PATCH("usuarios/{id}/")
     Call<Usuario> cambiarEstadoUsuario(@Path("id") int id, @Body UsuarioEstadoRequest request);
+
+    @PATCH("usuarios/{id}/")
+    Call<Usuario> cambiarRolUsuario(@Path("id") int id, @Body UsuarioRolRequest body);
 
     @POST("auth/refresh/")
     Call<LoginResponse> refresh(@Body RefreshRequest request);
