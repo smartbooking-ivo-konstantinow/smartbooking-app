@@ -1,0 +1,105 @@
+<resources>
+    <string name="app_name">SmartBooking</string>
+
+    <!-- Login -->
+    <string name="login_titulo">Iniciar sesión</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_boton">Ingresar</string>
+    <string name="login_ir_registro">¿No tenés cuenta? Registrate</string>
+
+    <!-- Registro -->
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_nombre">Nombre</string>
+    <string name="registro_apellido">Apellido</string>
+    <string name="registro_password_ayuda">Mínimo 9 caracteres, con letras, números y un carácter especial</string>
+    <string name="registro_confirmar">Confirmar contraseña</string>
+    <string name="registro_boton">Registrarme</string>
+
+    <!-- Home -->
+    <string name="home_saludo">Hola, %1$s</string>
+    <string name="home_reservas_admin">Todas las reservas</string>
+    <string name="home_reservas_usuario">Mis reservas</string>
+    <string name="home_usuarios">Usuarios</string>
+    <string name="home_perfil">Mi perfil</string>
+    <string name="home_sala">La sala</string>
+    <string name="home_contacto">Contacto</string>
+    <string name="home_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Reservas -->
+    <string name="reservas_vacia">Todavía no hay reservas.</string>
+    <string name="reservas_error">No se pudieron cargar las reservas.</string>
+    <string name="reservas_reintentar">Reintentar</string>
+    <string name="reserva_horario">%1$s a %2$s</string>
+
+    <!-- Detalle -->
+    <string name="detalle_fecha">Fecha: %1$s</string>
+    <string name="detalle_horario">Horario: %1$s a %2$s</string>
+    <string name="detalle_motivo">Motivo: %1$s</string>
+    <string name="detalle_sin_motivo">Sin motivo</string>
+    <string name="detalle_cancelar">Cancelar reserva</string>
+    <string name="detalle_confirmar_titulo">Cancelar reserva</string>
+    <string name="detalle_confirmar_mensaje">¿Seguro que querés cancelar esta reserva? Esta acción no se puede deshacer.</string>
+    <string name="detalle_confirmar_si">Sí, cancelar</string>
+    <string name="detalle_confirmar_no">No</string>
+
+    <!-- Formulario de reserva -->
+    <string name="form_titulo_nueva">Nueva reserva</string>
+    <string name="form_fecha">Fecha</string>
+    <string name="form_hora_inicio">Hora de inicio</string>
+    <string name="form_hora_fin">Hora de fin</string>
+    <string name="form_motivo">Motivo (opcional)</string>
+    <string name="form_guardar">Guardar reserva</string>
+    <string name="reservas_nueva">Nueva reserva</string>
+    <string name="form_titulo_editar">Editar reserva</string>
+    <string name="detalle_editar">Editar</string>
+
+    <!-- Perfil -->
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="perfil_email">Email</string>
+    <string name="perfil_rol">Rol</string>
+    <string name="perfil_nombre">Nombre</string>
+    <string name="perfil_apellido">Apellido</string>
+    <string name="perfil_guardar">Guardar cambios</string>
+    <string name="perfil_cerrar_sesion">Cerrar sesión</string>
+
+    <!-- Usuarios -->
+    <string name="usuarios_titulo">Gestión de usuarios</string>
+    <string name="usuarios_vacia">No hay usuarios registrados.</string>
+    <string name="usuarios_error">No se pudieron cargar los usuarios.</string>
+    <string name="usuario_activo">Activo</string>
+    <string name="usuario_inactivo">Inactivo</string>
+    <string name="usuario_activar">Activar</string>
+    <string name="usuario_desactivar">Desactivar</string>
+    <string name="usuario_activar_a">Activar a %1$s</string>
+    <string name="usuario_desactivar_a">Desactivar a %1$s</string>
+    <string name="usuario_hacer_admin">Hacer admin</string>
+    <string name="usuario_hacer_usuario">Hacer usuario</string>
+    <string name="usuario_hacer_admin_a">Convertir en administrador a %1$s</string>
+    <string name="usuario_hacer_usuario_a">Convertir en usuario a %1$s</string>
+
+    <!-- Sala -->
+    <string name="sala_titulo">La sala</string>
+    <string name="sala_imagen_desc">Sala de reuniones con mesa central, sillas y pantalla</string>
+    <string name="sala_nombre">Sala principal</string>
+    <string name="sala_descripcion">Espacio de coworking equipado para reuniones de trabajo, capacitaciones y videollamadas.</string>
+    <string name="sala_capacidad_titulo">Capacidad</string>
+    <string name="sala_capacidad">Hasta 4 personas</string>
+    <string name="sala_equipamiento_titulo">Equipamiento</string>
+    <string name="sala_equipamiento">• Pantalla de 55\"\n• Wi-Fi de alta velocidad\n • Aire acondicionado</string>
+    <string name="sala_horario_titulo">Horario</string>
+    <string name="sala_horario">Lunes a viernes, de 8 a 20 h</string>
+
+    <!-- Contacto (datos de demostración) -->
+    <string name="contacto_titulo">Contacto</string>
+    <string name="contacto_intro">¿Tenés alguna consulta? Comunicate con SmartBooking Solutions.</string>
+    <string name="contacto_telefono">Llamar al +54 351 555-0100</string>
+    <string name="contacto_telefono_numero">+543515550100</string>
+    <string name="contacto_email">Escribir a contacto@smartbooking.com</string>
+    <string name="contacto_email_direccion">contacto@smartbooking.com</string>
+    <string name="contacto_email_asunto">Consulta desde la app SmartBooking</string>
+    <string name="contacto_ubicacion">Ver ubicación: Av. Colón 1234, Córdoba</string>
+    <string name="contacto_direccion">Av. Colón 1234, Córdoba, Argentina</string>
+    <string name="contacto_sin_app">No hay una aplicación instalada para esta acción.</string>
+
+</resources>
