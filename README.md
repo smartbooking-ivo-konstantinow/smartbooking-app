@@ -217,5 +217,8 @@ Resultado esperado: **OK (7 tests)**.
 
 ## Entregables
 
-- APK: *pendiente (sección [Releases](https://github.com/smartbooking-ivo-konstantinow/smartbooking-app/releases))*
-- Videos de demostración: *pendientes (enlazados en la Wiki)*
+- **APK:** [última release en GitHub](https://github.com/smartbooking-ivo-konstantinow/smartbooking-app/releases/latest) (`app-release.apk`, firmado). Al instalarlo, la app usa la `BASE_URL` con la que se compiló (`http://127.0.0.1:8000/api/`, celular físico con `adb reverse`); para el emulador, compilar desde el código con la URL del paso 3.
+- **Videos de demostración (YouTube):**
+    1. [Demostración funcional (app Android + API Django)](https://youtu.be/rj_NC255Gc8)
+    2. [Ciberseguridad](https://youtu.be/LZe9H82EpL4)
+    3. [Testing](https://youtu.be/tluDsQLWM9A)
